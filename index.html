@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Paradise - Food Ordering System</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- ================= WELCOME PAGE ================= -->
+
+    <section id="welcomePage"
+        class="min-vh-100 d-flex align-items-center justify-content-center text-center text-white bg-dark">
+
+        <div class="container">
+
+            <h1 class="display-2 fw-bold text-warning">
+                🍕 Food Paradise
+            </h1>
+
+            <h2 class="mt-4">Welcome to Food Paradise</h2>
+
+            <p class="lead mt-3">
+                Delicious Food | Fast Delivery | Best Quality
+            </p>
+
+            <p class="mb-4">
+                Order your favourite food online!
+            </p>
+
+            <button class="btn btn-warning btn-lg me-2"
+                onclick="showLogin()">
+                Login
+            </button>
+
+            <button class="btn btn-outline-light btn-lg"
+                onclick="showSignup()">
+                Sign Up
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <section id="loginPage"
+        class="min-vh-100 d-none align-items-center justify-content-center bg-warning">
+
+        <div class="card shadow-lg p-4 mx-3" style="width: 400px; max-width: 100%;">
+
+            <h2 class="text-center text-warning mb-4">
+                Login
+            </h2>
+
+            <form onsubmit="loginUser(event)">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Email Address</label>
+
+                    <input type="email"
+                        id="loginEmail"
+                        class="form-control"
+                        placeholder="Enter Email"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Password</label>
+
+                    <input type="password"
+                        id="loginPassword"
+                        class="form-control"
+                        placeholder="Enter Password"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="text-center mt-3">
+                Don't have an account?
+                <a href="#" onclick="showSignup()">Sign Up</a>
+            </p>
+
+            <button class="btn btn-secondary w-100"
+                onclick="showWelcome()">
+                Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SIGN UP PAGE ================= -->
+
+    <section id="signupPage"
+        class="min-vh-100 d-none align-items-center justify-content-center bg-warning">
+
+        <div class="card shadow-lg p-4 mx-3" style="width: 400px; max-width: 100%;">
+
+            <h2 class="text-center text-warning mb-4">
+                Create Account
+            </h2>
+
+            <form onsubmit="signupUser(event)">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Full Name</label>
+
+                    <input type="text"
+                        id="signupName"
+                        class="form-control"
+                        placeholder="Enter Full Name"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Email Address</label>
+
+                    <input type="email"
+                        id="signupEmail"
+                        class="form-control"
+                        placeholder="Enter Email"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Password</label>
+
+                    <input type="password"
+                        id="signupPassword"
+                        class="form-control"
+                        placeholder="Create Password"
+                        minlength="6"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100">
+                    Sign Up
+                </button>
+
+            </form>
+
+            <p class="text-center mt-3">
+                Already have an account?
+                <a href="#" onclick="showLogin()">Login</a>
+            </p>
+
+            <button class="btn btn-secondary w-100"
+                onclick="showWelcome()">
+                Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN HOME PAGE ================= -->
+
+    <section id="mainPage" class="d-none">
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold text-warning" href="#home">
+                    🍕 Food Paradise
+                </a>
+
+                <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#facilities">Facilities</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#food">Food Menu</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+
+                    </ul>
+
+                    <button class="btn btn-warning ms-lg-3 mt-2 mt-lg-0"
+                        onclick="showCart()">
+
+                        🛒 Cart (<span id="cartCount">0</span>)
+
+                    </button>
+
+                    <button class="btn btn-danger ms-lg-2 mt-2 mt-lg-0"
+                        onclick="logoutUser()">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        <!-- HOME SECTION -->
+
+        <section id="home"
+            class="min-vh-50 bg-dark text-white text-center py-5">
+
+            <div class="container py-5">
+
+                <h1 class="display-3 fw-bold text-warning">
+                    Delicious Food For Everyone!
+                </h1>
+
+                <p class="lead mt-3">
+                    Fresh Food | Best Quality | Fast Home Delivery
+                </p>
+
+                <a href="#food" class="btn btn-warning btn-lg mt-3">
+                    Order Now
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FACILITIES SECTION -->
+
+        <section id="facilities" class="container py-5">
+
+            <h2 class="text-center text-warning fw-bold mb-5">
+                Why Choose Us?
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>🥗</h1>
+
+                        <h4>Fresh Food</h4>
+
+                        <p>
+                            We provide fresh and hygienic food.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>🚚</h1>
+
+                        <h4>Fast Delivery</h4>
+
+                        <p>
+                            Get your favourite food delivered quickly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>💰</h1>
+
+                        <h4>Affordable Price</h4>
+
+                        <p>
+                            Enjoy delicious food at reasonable prices.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>🍽️</h1>
+
+                        <h4>Variety of Food</h4>
+
+                        <p>
+                            Choose from different food categories.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>🎁</h1>
+
+                        <h4>Special Offers</h4>
+
+                        <p>
+                            Enjoy exciting offers and discounts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card shadow text-center h-100 p-3">
+
+                        <h1>📞</h1>
+
+                        <h4>Customer Support</h4>
+
+                        <p>
+                            We are always ready to help our customers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOD MENU SECTION -->
+
+        <section id="food" class="container py-5">
+
+            <h2 class="text-center text-warning fw-bold mb-5">
+                Our Food Menu
+            </h2>
+
+            <div class="row g-4" id="foodItems">
+
+                <!-- Food items will be displayed using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="bg-warning-subtle py-5">
+
+            <div class="container text-center">
+
+                <h2 class="fw-bold text-warning mb-4">
+                    About Food Paradise
+                </h2>
+
+                <p class="lead">
+
+                    Food Paradise is an online food ordering system.
+
+                    Customers can explore different food items,
+                    add their favourite food to the cart and place orders.
+
+                    Our goal is to provide tasty, fresh and quality food.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section id="contact" class="container py-5 text-center">
+
+            <h2 class="text-warning fw-bold mb-4">
+                Contact Us
+            </h2>
+
+            <p>📧 Email: foodparadise@example.com</p>
+
+            <p>📞 Phone: +91 9876543210</p>
+
+            <p>📍 Address: Pune, Maharashtra</p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="bg-dark text-white text-center p-3">
+
+            <p class="mb-0">
+                © 2026 Food Paradise. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </section>
+
+
+    <!-- ================= CART MODAL ================= -->
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-warning">
+
+                    <h5 class="modal-title">
+                        🛒 Your Shopping Cart
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="cartItems"></div>
+
+                    <hr>
+
+                    <h5 class="text-end">
+                        Total: ₹<span id="cartTotal">0</span>
+                    </h5>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button class="btn btn-success"
+                        onclick="placeOrder()">
+                        Place Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap 5 JavaScript CDN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
