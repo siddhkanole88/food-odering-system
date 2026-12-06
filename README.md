@@ -1,2 +1,2 @@
-# food-odering-system
-online food odering system
+# food-ordering-system
+online food ordering system
